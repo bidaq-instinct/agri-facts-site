@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b4f">
+<title>حقل — معلومات الزراعة وجودة الأغذية</title>
+<meta name="description" content="معلومات الزراعة وجودة الأغذية: تدوّر، تفلتر بالتصنيف، وكل معلومة بمصدرها.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231f6b4f'/%3E%3Cpath d='M12 19V10M12 12c0-3.2 2-5.1 4.8-5.3.2 2.7-1.8 5-4.8 5.3zM12 14.5c0-2.6-1.7-4.2-4-4.4-.2 2.3 1.5 4.2 4 4.4z' stroke='%23fff' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ملاحظة للتحديث: لإضافة معلومة ١٠١ وبعدها، ضيف عنصر جديد في آخر ملف facts.json
+   بنفس الشكل: {"n":101,"title":"...","category":"...","body":["..."],"example":null,"source":{"name":"...","url":"..."}}
+   مش محتاج تلمس index.html خالص. */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f7f4; --card:#fff; --ink:#14201a; --muted:#5c6b62; --line:#e0e5df;
+  --brand:#1f6b4f; --brand-soft:#e7f1eb; --chip:#fff;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1512; --card:#161f1a; --ink:#e8efe9; --muted:#9aab9f; --line:#25312a; --brand:#63c39a; --brand-soft:#1a2a22; --chip:#161f1a}
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",Tahoma,sans-serif;
+  font-size:16px;line-height:1.75;-webkit-tap-highlight-color:transparent}
+a{color:var(--brand)}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+header{padding:14px 0 10px;border-bottom:1px solid var(--line);background:var(--card)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{flex:0 0 auto;width:30px;height:30px;color:var(--brand)}
+.brand h1{margin:0;font-size:19px;letter-spacing:-.2px}
+.brand p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.count{margin:12px 0 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.count b{font-size:26px;color:var(--brand);font-weight:800}
+.count span{font-size:13px;color:var(--muted)}
+.bar{margin-top:8px;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+main{padding:12px 0 40px}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;display:flex;gap:8px;align-items:center}
+.search input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+.search input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.search button{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+  color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--chip);
+  color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#08120d}}
+.line{margin:2px 0 10px;font-size:13px;color:var(--muted);min-height:20px}
+.facts{display:grid;gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0}
+details[open]{border-color:var(--brand)}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+.num{flex:0 0 auto;min-width:34px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.t{flex:1;min-width:0}
+.t b{display:block;font-size:15.5px;font-weight:700;line-height:1.5}
+.t small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.body{padding:0 14px 14px;border-top:1px solid var(--line);margin-top:2px}
+.body p{margin:12px 0 0;font-size:15px}
+.ex{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--brand-soft);font-size:14px}
+.ex b{color:var(--brand);font-size:12px;display:block;margin-bottom:3px}
+.src{margin-top:12px;font-size:13.5px}
+.src a{display:inline-block;padding:7px 11px;border:1px solid var(--brand);border-radius:10px;text-decoration:none}
+.src span{color:var(--muted)}
+.empty{padding:26px 0;text-align:center;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21V9"/><path d="M12 12c0-4 2.6-6.4 6-6.6.3 3.4-2.2 6.2-6 6.6z"/>
+        <path d="M12 15c0-3.2-2.1-5.2-4.9-5.4-.2 2.8 1.8 5.1 4.9 5.4z"/><path d="M6 21h12"/>
+      </svg>
+      <div>
+        <h1>حقل</h1>
+        <p>معلومات الزراعة وجودة الأغذية</p>
+      </div>
+    </div>
+    <p class="count"><b id="total">—</b><span id="totalNote">معلومة من سلسلة الـ١٠٠٠</span></p>
+    <div class="bar" role="presentation"><i id="bar" style="width:0"></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="search">
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر بكلمة أو برقم المعلومة" aria-label="بحث في المعلومات">
+    <button id="reset" type="button" hidden>امسح</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="التصنيفات"></nav>
+  <p class="line" id="line" aria-live="polite">بيحمّل…</p>
+  <section class="facts" id="facts"></section>
+  <p class="empty" id="empty" hidden>مفيش معلومة بالكلمة دي. جرّب كلمة أبسط أو امسح الفلتر.</p>
+  <noscript><p class="empty">الموقع محتاج جافاسكريبت يتفعّل عشان يعرض المعلومات.</p></noscript>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>كل معلومة منقولة من مصدرها المكتوب، واللينك جوه كل معلومة.</p>
+    <p>١٠٠ معلومة من سلسلة الـ١٠٠٠ — صفحة واحدة صغيرة، من غير خطوط خارجية ولا تتبّع.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
+  function norm(s){
+    return (s||'').toString()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g,'')      /* تشكيل وتطويل */
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')  /* أ إ آ ← ا */
+      .replace(/\u0649/g,'\u064A')                      /* ى ← ي */
+      .replace(/\u0629/g,'\u0647')                      /* ة ← ه */
+      .replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660)})
+      .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0)})
+      .toLowerCase().replace(/\s+/g,' ').trim();
+  }
+  var facts=[], activeCat='', q='';
+  var elFacts=document.getElementById('facts'), elLine=document.getElementById('line'),
+      elEmpty=document.getElementById('empty'), elQ=document.getElementById('q'),
+      elReset=document.getElementById('reset'), elChips=document.getElementById('chips'),
+      elTotal=document.getElementById('total'), elBar=document.getElementById('bar');
+
+  function render(){
+    var nq=norm(q), out=[], i, f, hay;
+    for(i=0;i<facts.length;i++){
+      f=facts[i];
+      if(activeCat && f.category!==activeCat) continue;
+      if(nq){
+        hay=f._hay;
+        if(hay.indexOf(nq)<0){
+          if(!(norm(f.n)===nq || String(f.n)===nq)) continue;
+        }
+      }
+      out.push(f);
+    }
+    var frag=document.createDocumentFragment();
+    for(i=0;i<out.length;i++) frag.appendChild(card(out[i]));
+    elFacts.textContent='';
+    elFacts.appendChild(frag);
+    elEmpty.hidden = out.length>0;
+    if(!facts.length){ elLine.textContent='مفيش بيانات.'; return; }
+    if(nq||activeCat){
+      elLine.textContent='ظهر '+ar(out.length)+' من '+ar(facts.length)+' معلومة';
+    } else {
+      elLine.textContent=ar(facts.length)+' معلومة، كل واحدة بمصدرها';
+    }
+    elReset.hidden = !(nq||activeCat);
+  }
+  function card(f){
+    var d=document.createElement('details');
+    var s=document.createElement('summary');
+    var num=document.createElement('span'); num.className='num'; num.textContent=ar(f.n);
+    var t=document.createElement('span'); t.className='t';
+    var b=document.createElement('b'); b.textContent=f.title;
+    var sm=document.createElement('small'); sm.textContent=f.category;
+    t.appendChild(b); t.appendChild(sm);
+    s.appendChild(num); s.appendChild(t); d.appendChild(s);
+    var body=document.createElement('div'); body.className='body';
+    (f.body||[]).forEach(function(p){ var e=document.createElement('p'); e.textContent=p; body.appendChild(e); });
+    if(f.example){
+      var ex=document.createElement('div'); ex.className='ex';
+      var lbl=document.createElement('b'); lbl.textContent='مثال';
+      var ep=document.createElement('span'); ep.textContent=f.example;
+      ex.appendChild(lbl); ex.appendChild(ep); body.appendChild(ex);
+    }
+    var src=document.createElement('div'); src.className='src';
+    if(f.source&&f.source.url){
+      var a=document.createElement('a'); a.href=f.source.url; a.target='_blank'; a.rel='noopener';
+      a.textContent='المصدر: '+(f.source.name||'الرابط')+' ↗';
+      src.appendChild(a);
+    } else {
+      var sp=document.createElement('span'); sp.textContent='المصدر: '+(f.source&&f.source.name||'—');
+      src.appendChild(sp);
+    }
+    body.appendChild(src); d.appendChild(body);
+    return d;
+  }
+  function chips(){
+    var seen={}, cats=[], i;
+    for(i=0;i<facts.length;i++){ if(!seen[facts[i].category]){seen[facts[i].category]=1; cats.push(facts[i].category);} }
+    cats.sort(function(a,b){return a.localeCompare(b,'ar');});
+    var all=document.createElement('button');
+    all.className='chip'; all.type='button'; all.textContent='الكل ('+ar(facts.length)+')';
+    all.setAttribute('aria-pressed','true'); all.dataset.cat='';
+    elChips.appendChild(all);
+    cats.forEach(function(c){
+      var cnt=facts.filter(function(f){return f.category===c}).length;
+      var b=document.createElement('button');
+      b.className='chip'; b.type='button'; b.textContent=c+' ('+ar(cnt)+')';
+      b.setAttribute('aria-pressed','false'); b.dataset.cat=c;
+      elChips.appendChild(b);
+    });
+    elChips.addEventListener('click',function(e){
+      var b=e.target.closest('.chip'); if(!b) return;
+      activeCat=b.dataset.cat||'';
+      [].forEach.call(elChips.children,function(c){c.setAttribute('aria-pressed',String(c===b));});
+      render();
+    });
+  }
+  elQ.addEventListener('input',function(){ q=elQ.value; render(); });
+  elReset.addEventListener('click',function(){ q=''; elQ.value=''; activeCat='';
+    [].forEach.call(elChips.children,function(c,i){c.setAttribute('aria-pressed',String(i===0));});
+    render(); elQ.focus(); });
+
+  fetch('facts.json',{cache:'no-cache'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(data){
+    facts=data.slice().sort(function(a,b){return a.n-b.n});
+    facts.forEach(function(f){
+      f._hay=norm([f.n,f.title,f.category,(f.body||[]).join(' '),f.example||'',(f.source&&f.source.name)||''].join(' '));
+    });
+    elTotal.textContent=ar(facts.length);
+    document.getElementById('totalNote').textContent='معلومة من سلسلة الـ١٠٠٠';
+    elBar.style.width=Math.min(100,(facts.length/1000*100)).toFixed(1)+'%';
+    chips(); render();
+  }).catch(function(){
+    elLine.textContent='مش قادر أحمل المعلومات. جرّب تحديث الصفحة.';
+  });
+})();
+</script>
+</body>
+</html>
