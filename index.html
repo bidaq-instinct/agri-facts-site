@@ -86,7 +86,7 @@ summary::-webkit-details-marker{display:none}
 details.done .num{background:var(--brand);color:#fff}
 @media (prefers-color-scheme:dark){details.done .num{color:#08120d}}
 details.done summary .t b{color:var(--ink)}
-.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:0 0 12px}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:0 0 12px;scroll-margin-top:64px}
 .quiz h2{margin:0;font-size:16px}
 .quiz .qnote{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .qq{margin:12px 0 0;font-size:15px;font-weight:600;line-height:1.7}
@@ -247,9 +247,10 @@ footer p{margin:0 0 4px}
       elLine.textContent=ar(facts.length)+' معلومة، كل واحدة بمصدرها';
     }
     if(!out.length){
-      if(status==='fav') elEmpty.textContent='مفيش مفضلات لسه. دوس النجمة ★ في أي معلومة تحبها.';
-      else if(status==='done') elEmpty.textContent='لسه ما علّمتش ولا معلومة. دوس ✓ لما تخلص واحدة.';
-      else if(status==='new') elEmpty.textContent='خلصت اللي ظاهر هنا. تمام.';
+      if(status==='fav' && !q && !activeCat) elEmpty.textContent='مفيش مفضلات لسه. دوس ★ في أي معلومة تحبها.';
+      else if(status==='fav') elEmpty.textContent='مفيش مفضلات في الفلتر ده.';
+      else if(status==='done') elEmpty.textContent='مفيش معلومة متعلّمة في الفلتر ده.';
+      else if(status==='new') elEmpty.textContent='مفيش معلومة لسه ما راجعتهاش في الفلتر ده.';
       else elEmpty.textContent='مفيش معلومة بالكلمة دي. جرّب كلمة أبسط أو امسح الفلتر.';
     }
     elReset.hidden=!(q||activeCat||status);
